@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.13.10,<0.14"]
+build-backend = "uv_build"
 
 [project]
 name = "dpks"
@@ -13,7 +13,7 @@ authors = [
 ]
 description = "Data processing package for the analysis of omics data"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -23,6 +23,7 @@ classifiers = [
 dependencies = [
     "anndata>=0.9.2",
     "biopython>=1.83",
+    "certifi>=2026.10.19",  # eMudhra/emSign fix
     "gseapy>=1.1.13",
     "imbalanced-learn>=0.12.4",
     "jupyterlab>=4.3.8",
@@ -51,13 +52,15 @@ Homepage = "https://github.com/InfectionMedicineProteomics/DPKS"
 Documentation = "https://infectionmedicineproteomics.github.io/DPKS/"
 Issues = "https://github.com/InfectionMedicineProteomics/DPKS/issues"
 
-[tool.hatch.build.targets.wheel]
-packages = ["dpks"]
-
 [project.scripts]
 dpks = "dpks.cli.main:app"
 
-[tool.pytest.ini_options]
-# Move contents of pytest.ini here and delete that file
-testpaths = ["tests"]
+[tool.uv]
+required-version = ">=0.13.4"
 
+[tool.uv.build-backend]
+module-root = ""
+module-name = "dpks"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
