@@ -45,7 +45,8 @@ dependencies = [
     "typer>=0.20.1",
     "umap-learn>=0.5.7",
     "unipressed>=1.4.0",
-    "rpds-py>=2026.9.1"
+    "rpds-py>=2026.9.1",
+    "pyarrow>=26.0"
 ]
 
 [project.urls]
