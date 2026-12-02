@@ -280,7 +280,9 @@ class DifferentialTest:
                     test_results = stats.ttest_ind(group_a_data, group_b_data)
 
                 elif self.method == "ttest_paired":
-                    test_results = stats.ttest_rel(group_a_data, group_b_data)
+                    # If data arrays are inbalanced, remove corresponding samples that doesn't have a pair
+                    pair_end = int(min([len(group_a_data),len(group_b_data)]))
+                    test_results = stats.ttest_rel(group_a_data[:pair_end], group_b_data[:pair_end])
 
                 elif self.method == "anova":
                     test_results = stats.f_oneway(group_a_data, group_b_data)
