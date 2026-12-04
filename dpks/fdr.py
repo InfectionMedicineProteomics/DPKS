@@ -50,7 +50,7 @@ class ShuffleDecoyFeatures(DecoyFeatures):
         self.data_ = X
 
         for i in range(self.n_features):
-            feature_slice = X.iloc[:, i].copy().values
+            feature_slice = X.iloc[:, i].to_numpy(copy=True)
 
             np.random.shuffle(feature_slice)
 
