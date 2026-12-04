@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "dpks"
-version = "0.1.6"
+version = "0.1.7"
 authors = [
     { name="Aaron Scott", email="aaron.scott@med.lu.se" },
     { name="Erik Hartman", email="erik.hartman@med.lu.se" },
